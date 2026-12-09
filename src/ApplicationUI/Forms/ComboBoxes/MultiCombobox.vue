@@ -2,7 +2,7 @@
   <div ref="container" @keydown.esc="hideOptions" @keyup="({code}) => ['ArrowUp', 'ArrowDown'].includes(code) && showOptions()">
     <Combobox as="div" v-model="selectedKeys" multiple>
       <slot name="label">
-        <ComboboxLabel class="block text-sm font-medium leading-5 text-gray-700 empty:hidden">
+        <ComboboxLabel v-if="label" class="block text-sm font-medium leading-5 text-gray-700 empty:hidden">
           {{ label }}
         </ComboboxLabel>
       </slot>
@@ -21,8 +21,8 @@
                   <slot name="selected-items" v-bind="{item, stringify, remove}">
                     <span class="flex items-center gap-1 rounded bg-primary-600 text-white px-2 py-0.5">
                       <span>{{ stringify(item)}}</span>
-                      <button role="button" @click="remove(item)">
-                        <XMarkIcon class="h-4 w-4"/>
+                      <button role="button" :aria-label="`${removeLabel} ${stringify(item)}`" @click="remove(item)">
+                        <XMarkIcon class="h-4 w-4" aria-hidden="true"/>
                       </button>
                     </span>
                   </slot>
@@ -32,6 +32,7 @@
               <ComboboxInput
                 ref="input"
                 autocomplete="off"
+                :aria-label="label ? undefined : inputLabel"
                 v-bind="inputAttrs"
                 class="reset border-none p-0 focus:ring-0 grow"
                 @focus="showOptions"
@@ -41,10 +42,10 @@
             </span>
 
             <div class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none">
-              <button v-if="clearable" type="button" @click="clear">
-                <XMarkIcon v-if="0 !== selectedKeys.length" class="h-5 w-5 text-gray-300" aria-hidden="true"/>
+              <button v-if="clearable && 0 !== selectedKeys.length" type="button" :aria-label="clearLabel" @click="clear">
+                <XMarkIcon class="h-5 w-5 text-gray-300" aria-hidden="true"/>
               </button>
-              <button type="button" @click="toggle">
+              <button type="button" :aria-label="openLabel" @click="toggle">
                 <ChevronUpDownIcon class="h-5 w-5 text-gray-400" aria-hidden="true"/>
               </button>
             </div>
@@ -87,6 +88,7 @@ import { computed, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue
 import { Combobox, ComboboxInput, ComboboxLabel, ComboboxOption, ComboboxOptions } from '@headlessui/vue';
 import { CheckIcon, ChevronUpDownIcon, XMarkIcon } from '@heroicons/vue/24/solid';
 import { get, onClickOutside, set, syncRef, templateRef } from '@vueuse/core';
+import { defaultLabels } from './labels.js';
 
 // eslint-disable-next-line no-undef
 const emit = defineEmits(['update:modelValue', 'update:query', 'clear']);
@@ -147,6 +149,22 @@ const props = defineProps({
   autofocus: {
     type: Boolean,
     default: false,
+  },
+  inputLabel: {
+    type: String, // Accessible name of the <input> tag, used when there is no visible label.
+    default: () => defaultLabels().input,
+  },
+  openLabel: {
+    type: String, // Accessible name of the button that opens the choices.
+    default: () => defaultLabels().open,
+  },
+  clearLabel: {
+    type: String, // Accessible name of the button that clears all selected choices.
+    default: () => defaultLabels().clear,
+  },
+  removeLabel: {
+    type: String, // Accessible name of the button that removes a selected choice, followed by the choice.
+    default: () => defaultLabels().remove,
   },
 });
 
