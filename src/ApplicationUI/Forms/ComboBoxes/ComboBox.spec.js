@@ -3,12 +3,15 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import ComboBox from './ComboBox.vue';
 
-const items = [{id: 1, name: 'foo'}, {id: 2, name: 'bar'}];
-const namesOf = (wrapper) => wrapper.findAll('button').map(button => button.attributes('aria-label'));
+const items = [
+  { id: 1, name: 'foo' },
+  { id: 2, name: 'bar' },
+];
+const namesOf = (wrapper) => wrapper.findAll('button').map((button) => button.attributes('aria-label'));
 
 describe('ComboBox accessible names', () => {
   it('names the field and the buttons of a single selection, in English by default', () => {
-    const wrapper = mount(ComboBox, {props: {items, modelValue: 1, clearable: true}});
+    const wrapper = mount(ComboBox, { props: { items, modelValue: 1, clearable: true } });
 
     expect(wrapper.find('input').attributes('aria-label')).toBe('Search');
     expect(namesOf(wrapper)).toEqual(['Clear the selection', 'Open the list']);
@@ -32,7 +35,7 @@ describe('ComboBox accessible names', () => {
   });
 
   it('keeps the visible label as the name of the field', async () => {
-    const wrapper = mount(ComboBox, {props: {items, modelValue: 1, label: 'Device'}});
+    const wrapper = mount(ComboBox, { props: { items, modelValue: 1, label: 'Device' } });
     await flushPromises();
     const input = wrapper.find('input');
 

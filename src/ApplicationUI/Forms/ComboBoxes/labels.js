@@ -18,9 +18,10 @@ const LABELS = {
  * fall back to English; consumers translate them through the matching props.
  */
 export function defaultLabels() {
-  const lang = (typeof document !== 'undefined' && document.documentElement.lang)
-    || (typeof navigator !== 'undefined' && navigator.language)
-    || 'en';
+  const lang =
+    (typeof document !== 'undefined' && document.documentElement.lang) ||
+    (typeof navigator !== 'undefined' && navigator.language) ||
+    'en';
 
   return lang.toLowerCase().startsWith('fr') ? LABELS.fr : LABELS.en;
 }
