@@ -20,7 +20,7 @@ describe('ComboBox accessible names', () => {
     expect(namesOf(wrapper)).toEqual(['Clear the selection', 'Open the list']);
   });
 
-  it('names the field and the buttons of a multiple selection, with the props given by the consumer', () => {
+  it('names the field and the buttons of a multiple selection, with the props given by the consumer', async () => {
     const wrapper = mount(ComboBox, {
       props: {
         items,
@@ -32,8 +32,10 @@ describe('ComboBox accessible names', () => {
         removeLabel: 'Retirer',
       },
     });
+    await flushPromises();
 
     expect(wrapper.find('input').attributes('aria-label')).toBe('Chercher un appareil');
+    expect(wrapper.find('input').attributes('aria-labelledby')).toBeUndefined();
     expect(namesOf(wrapper)).toEqual(['Retirer foo', 'Tout effacer', 'Ouvrir']);
   });
 
