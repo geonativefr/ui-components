@@ -555,7 +555,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                       s("span", ht, [
                         s("span", null, R(l(K)(a)), 1),
                         s("button", {
-                          role: "button",
+                          type: "button",
                           "aria-label": `${e.removeLabel} ${l(K)(a)}`,
                           onClick: (v) => oe(a)
                         }, [
