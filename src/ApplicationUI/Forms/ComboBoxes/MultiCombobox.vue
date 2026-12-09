@@ -37,7 +37,7 @@
               <ComboboxInput
                 ref="input"
                 autocomplete="off"
-                :aria-label="label ? undefined : inputLabel"
+                :aria-label="fieldAriaLabel()"
                 v-bind="inputAttrs"
                 class="reset border-none p-0 focus:ring-0 grow"
                 @focus="showOptions"
@@ -105,7 +105,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue';
+import { computed, nextTick, onMounted, reactive, ref, toRefs, useSlots, watch } from 'vue';
 import { Combobox, ComboboxInput, ComboboxLabel, ComboboxOption, ComboboxOptions } from '@headlessui/vue';
 import { CheckIcon, ChevronUpDownIcon, XMarkIcon } from '@heroicons/vue/24/solid';
 import { get, onClickOutside, set, syncRef, templateRef } from '@vueuse/core';
@@ -189,6 +189,9 @@ const props = defineProps({
   },
 });
 
+const slots = useSlots();
+// The default ComboboxLabel names the field only when a label is given and the label slot is not overridden.
+const fieldAriaLabel = () => (slots.label || !props.label ? props.label || props.inputLabel : undefined);
 const open = ref(false);
 const toggle = () => set(open, !get(open));
 const { items, excludeSelected, modelValue, query: inputQuery } = toRefs(props);

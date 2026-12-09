@@ -16,7 +16,7 @@
           ref="input"
           :display-value="displayValueFn"
           autocomplete="off"
-          :aria-label="label ? undefined : inputLabel"
+          :aria-label="fieldAriaLabel()"
           v-bind="inputAttrs"
           class="w-full rounded-md border border-gray-300 bg-white py-2 pl-3 pr-10 shadow-sm focus:outline-none focus:ring-1 sm:text-sm"
           @focus="showOptions"
@@ -79,7 +79,7 @@
 import { Combobox, ComboboxInput, ComboboxLabel, ComboboxOption, ComboboxOptions } from '@headlessui/vue';
 import { CheckIcon, ChevronUpDownIcon, XMarkIcon } from '@heroicons/vue/24/solid';
 import { get, onClickOutside, set, syncRef, templateRef } from '@vueuse/core';
-import { computed, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue';
+import { computed, nextTick, onMounted, reactive, ref, toRefs, useSlots, watch } from 'vue';
 import { defaultLabels } from './labels.js';
 
 // eslint-disable-next-line no-undef
@@ -151,6 +151,9 @@ const props = defineProps({
     default: () => defaultLabels().clear,
   },
 });
+const slots = useSlots();
+// The default ComboboxLabel names the field only when a label is given and the label slot is not overridden.
+const fieldAriaLabel = () => (slots.label || !props.label ? props.label || props.inputLabel : undefined);
 const open = ref(false);
 const toggle = () => set(open, !get(open));
 const { items, excludeSelected, modelValue, query: inputQuery } = toRefs(props);

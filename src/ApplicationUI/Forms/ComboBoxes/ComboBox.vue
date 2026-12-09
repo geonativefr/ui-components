@@ -12,7 +12,7 @@
     :label="label"
     v-bind="$attrs"
   >
-    <template #label>
+    <template v-if="$slots.label" #label>
       <slot name="label" />
     </template>
 
@@ -38,7 +38,7 @@
     :label="label"
     v-bind="$attrs"
   >
-    <template #label>
+    <template v-if="$slots.label" #label>
       <slot name="label" />
     </template>
 
