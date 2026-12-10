@@ -1,6 +1,6 @@
-import { openBlock as o, createElementBlock as m, createElementVNode as s, normalizeClass as B, createBlock as _, unref as l, renderSlot as p, createVNode as k, createCommentVNode as F, ref as H, computed as O, resolveDynamicComponent as fe, withCtx as y, toDisplayString as R, useSlots as Ce, toRefs as J, reactive as pe, watch as q, onMounted as de, nextTick as te, withKeys as Be, createTextVNode as me, Fragment as Y, renderList as ne, mergeProps as D, withDirectives as ye, vShow as _e, createSlots as we, normalizeProps as N, guardReactiveProps as G, useAttrs as Te, withModifiers as ce, Transition as Fe, normalizeStyle as je, Teleport as He } from "vue";
+import { openBlock as o, createElementBlock as m, createElementVNode as s, normalizeClass as B, createBlock as _, unref as l, renderSlot as p, createVNode as $, createCommentVNode as j, ref as H, computed as O, onMounted as ue, resolveDynamicComponent as fe, withCtx as y, toDisplayString as z, useSlots as Ce, toRefs as J, reactive as pe, watch as M, nextTick as te, withKeys as Be, createTextVNode as me, Fragment as Y, renderList as ne, mergeProps as D, withDirectives as ye, vShow as _e, createSlots as we, normalizeProps as N, guardReactiveProps as G, useAttrs as Te, withModifiers as ce, Transition as Fe, normalizeStyle as je, Teleport as He } from "vue";
 import { get as i, templateRef as le, onClickOutside as Se, set as x, syncRef as ee, refThrottled as Re, asyncComputed as ze, whenever as $e, useMounted as Pe, useMediaQuery as ge, refAutoReset as Ze, useMemory as Ke } from "@vueuse/core";
-import { Combobox as be, ComboboxLabel as Le, ComboboxInput as ve, ComboboxOptions as he, ComboboxOption as xe, Switch as Ee, TransitionRoot as qe, Dialog as Me, TransitionChild as ue, DialogPanel as Ae, DialogTitle as De, Menu as Ue, MenuButton as Ne, MenuItems as Ge } from "@headlessui/vue";
+import { Combobox as be, ComboboxLabel as Le, ComboboxInput as ve, ComboboxOptions as he, ComboboxOption as xe, Switch as Ee, TransitionRoot as qe, Dialog as Me, TransitionChild as de, DialogPanel as Ae, DialogTitle as De, Menu as Ue, MenuButton as Ne, MenuItems as Ge } from "@headlessui/vue";
 import { vElementHover as Qe } from "@vueuse/components";
 import We from "md5";
 import { v4 as Je } from "uuid";
@@ -229,13 +229,13 @@ const at = { class: "flex" }, st = {
               onClick: u[0] || (u[0] = (d) => f.$emit("close"))
             }, [
               u[1] || (u[1] = s("span", { class: "sr-only" }, "Dismiss", -1)),
-              k(l(ae), {
+              $(l(ae), {
                 class: "h-5 w-5",
                 "aria-hidden": "true"
               })
             ], 2)
           ])
-        ])) : F("", !0)
+        ])) : j("", !0)
       ])
     ], 2));
   }
@@ -325,8 +325,8 @@ const pt = /* @__PURE__ */ Oe(dt, [["render", ft]]), mt = { key: 2 }, yn = {
     }
   },
   setup(e) {
-    const n = e, r = H(["group", "disabled:opacity-80", "disabled:cursor-default"]), t = O(() => n.noFlex ? [] : ["inline-flex", "items-center", "justify-center", "gap-2"]), f = O(() => n.noPadding ? [] : ["py-2", "px-4"]), u = O(() => n.noBorder ? [] : ["border"]), d = O(() => n.noShadow ? [] : ["shadow-sm"]), T = O(() => n.noRound ? [] : ["rounded-md"]), b = O(() => n.noRing ? [] : ["focus:outline-none", "focus:ring-2", "focus:ring-offset-2"]), $ = O(() => [n.iconRight ? "-mr-1 order-last" : "-ml-1", "h-4 w-4 empty:hidden"]), S = O(() => {
-      const w = {
+    const n = e, r = H(["group", "disabled:opacity-80", "disabled:cursor-default"]), t = O(() => n.noFlex ? [] : ["inline-flex", "items-center", "justify-center", "gap-2"]), f = O(() => n.noPadding ? [] : ["py-2", "px-4"]), u = O(() => n.noBorder ? [] : ["border"]), d = O(() => n.noShadow ? [] : ["shadow-sm"]), T = O(() => n.noRound ? [] : ["rounded-md"]), b = O(() => n.noRing ? [] : ["focus:outline-none", "focus:ring-2", "focus:ring-offset-2"]), w = O(() => [n.iconRight ? "-mr-1 order-last" : "-ml-1", "h-4 w-4 empty:hidden"]), S = O(() => {
+      const k = {
         default: ["enabled:hover:bg-gray-50"],
         primary: ["text-white", "bg-primary-700", "enabled:hover:bg-primary-800", "enabled:focus:ring-primary-500"],
         danger: ["text-white", "bg-red-600", "enabled:hover:bg-red-700", "enabled:focus:ring-red-500"],
@@ -338,12 +338,12 @@ const pt = /* @__PURE__ */ Oe(dt, [["render", ft]]), mt = { key: 2 }, yn = {
         ]
       };
       if (n.as !== "button")
-        for (const I of Object.keys(w)) {
-          const M = w[I];
-          for (const j in M)
-            M[j] = M[j].replaceAll("enabled:", "");
+        for (const I of Object.keys(k)) {
+          const F = k[I];
+          for (const R in F)
+            F[R] = F[R].replaceAll("enabled:", "");
         }
-      return w[n.theme] ?? w.default;
+      return k[n.theme] ?? k.default;
     }), E = O(() => [
       ...i(r),
       ...i(t),
@@ -353,8 +353,11 @@ const pt = /* @__PURE__ */ Oe(dt, [["render", ft]]), mt = { key: 2 }, yn = {
       ...i(T),
       ...i(b),
       ...i(S)
-    ]), K = O(() => n.loadingText ?? "Please wait..."), L = O(() => n.as === "button" ? n.type ?? "button" : void 0);
-    return (w, I) => (o(), _(fe(e.as), {
+    ]), K = O(() => n.loadingText ?? "Please wait..."), L = O(() => n.as === "button" ? n.type ?? "button" : void 0), q = H(null);
+    return ue(() => {
+    }), (k, I) => (o(), _(fe(e.as), {
+      ref_key: "root",
+      ref: q,
       disabled: e.disabled || e.loading,
       type: L.value,
       class: B(E.value)
@@ -362,14 +365,14 @@ const pt = /* @__PURE__ */ Oe(dt, [["render", ft]]), mt = { key: 2 }, yn = {
       default: y(() => [
         e.loading ? (o(), _(pt, {
           key: 0,
-          class: B($.value)
+          class: B(w.value)
         }, null, 8, ["class"])) : (o(), m("span", {
           key: 1,
-          class: B($.value)
+          class: B(w.value)
         }, [
-          p(w.$slots, "icon")
+          p(k.$slots, "icon")
         ], 2)),
-        e.loading ? (o(), m("span", mt, R(K.value), 1)) : p(w.$slots, "default", {}, void 0, void 0, 3)
+        e.loading ? (o(), m("span", mt, z(K.value), 1)) : p(k.$slots, "default", {}, void 0, void 0, 3)
       ]),
       _: 3
     }, 8, ["disabled", "type", "class"]));
@@ -484,45 +487,45 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
   },
   emits: ["update:modelValue", "update:query", "clear"],
   setup(e, { emit: n }) {
-    const r = n, t = e, f = Ce(), u = () => f.label || !t.label ? t.label || t.inputLabel : void 0, d = H(!1), T = () => x(d, !i(d)), { items: b, excludeSelected: $, modelValue: S, query: E } = J(t), K = t.stringify ?? ((c) => (c == null ? void 0 : c.name) ?? c ?? ""), L = t.uniqueKey ?? ((c) => (c == null ? void 0 : c.id) ?? c), w = pe([]), I = H(i(E)), M = H([]), j = O(
-      () => w.filter((c) => i(M).map(L).includes(L(c)))
-    ), z = t.filter ?? (async (c, V) => i(V).filter((a) => K(a).toLowerCase().includes(c.toLowerCase()))), X = O(
-      () => i(b).filter((c) => !i(M).map(L).includes(L(c)))
+    const r = n, t = e, f = Ce(), u = () => f.label || !t.label ? t.label || t.inputLabel : void 0, d = H(!1), T = () => x(d, !i(d)), { items: b, excludeSelected: w, modelValue: S, query: E } = J(t), K = t.stringify ?? ((c) => (c == null ? void 0 : c.name) ?? c ?? ""), L = t.uniqueKey ?? ((c) => (c == null ? void 0 : c.id) ?? c), q = pe([]), k = H(i(E)), I = H([]), F = O(
+      () => q.filter((c) => i(I).map(L).includes(L(c)))
+    ), R = t.filter ?? (async (c, V) => i(V).filter((a) => K(a).toLowerCase().includes(c.toLowerCase()))), X = O(
+      () => i(b).filter((c) => !i(I).map(L).includes(L(c)))
     ), g = H(i(b)), h = le("input"), A = () => x(d, !0), P = () => x(d, !1), Z = () => i(h).$el.focus();
     function U(c) {
-      c.value === "" && i(I) !== "" && (c.value = i(I));
+      c.value === "" && i(k) !== "" && (c.value = i(k));
     }
     async function Q() {
-      x(M, []), x(I, ""), await te(), Z(), r("clear");
+      x(I, []), x(k, ""), await te(), Z(), r("clear");
     }
     async function oe(c) {
       x(
-        M,
-        i(M).filter((V) => L(V) !== L(c))
+        I,
+        i(I).filter((V) => L(V) !== L(c))
       ), await te(), Z();
     }
     const re = le("container");
-    return Se(re, () => P()), q(
+    return Se(re, () => P()), M(
       b,
       (c) => {
         c.forEach((V) => {
-          w.findIndex((a) => L(a) === L(V)) === -1 && w.push(V);
+          q.findIndex((a) => L(a) === L(V)) === -1 && q.push(V);
         });
       },
       { immediate: !0 }
-    ), q(S, (c) => x(M, c), { immediate: !0 }), q(M, (c) => r("update:modelValue", c)), q(M, () => x(I, "")), q(I, (c) => r("update:query", c)), q(I, async (c) => {
-      const V = await z(i(c), i($) ? i(X) : i(b));
+    ), M(S, (c) => x(I, c), { immediate: !0 }), M(I, (c) => r("update:modelValue", c)), M(I, () => x(k, "")), M(k, (c) => r("update:query", c)), M(k, async (c) => {
+      const V = await R(i(c), i(w) ? i(X) : i(b));
       x(g, i(V) ?? []);
-    }), q(E, (c) => x(I, c != null ? `${c}` : "")), ee(b, g, { direction: "ltr" }), q(I, (c) => i(h).$el.value = c), q(M, () => t.autoHide && P()), q(I, () => A()), de(() => te().then(() => i(h).$el.value = i(I))), de(() => t.autofocus && Z()), (c, V) => (o(), m("div", {
+    }), M(E, (c) => x(k, c != null ? `${c}` : "")), ee(b, g, { direction: "ltr" }), M(k, (c) => i(h).$el.value = c), M(I, () => t.autoHide && P()), M(k, () => A()), ue(() => te().then(() => i(h).$el.value = i(k))), ue(() => t.autofocus && Z()), (c, V) => (o(), m("div", {
       ref_key: "container",
       ref: re,
       onKeydown: Be(P, ["esc"]),
       onKeyup: V[4] || (V[4] = ({ code: a }) => ["ArrowUp", "ArrowDown"].includes(a) && A())
     }, [
-      k(l(be), {
+      $(l(be), {
         as: "div",
-        modelValue: M.value,
-        "onUpdate:modelValue": V[3] || (V[3] = (a) => M.value = a),
+        modelValue: I.value,
+        "onUpdate:modelValue": V[3] || (V[3] = (a) => I.value = a),
         multiple: ""
       }, {
         default: y(() => [
@@ -532,34 +535,34 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
               class: "block text-sm font-medium leading-5 text-gray-700 empty:hidden"
             }, {
               default: y(() => [
-                me(R(e.label), 1)
+                me(z(e.label), 1)
               ]),
               _: 1
-            })) : F("", !0)
+            })) : j("", !0)
           ]),
           s("div", yt, [
             s("span", gt, [
               s("div", bt, [
                 s("span", vt, [
-                  M.value.length === 0 ? (o(), m("span", {
+                  I.value.length === 0 ? (o(), m("span", {
                     key: 0,
                     class: "p-0.5 cursor-pointer empty:hidden",
                     onClick: Z
                   }, [
                     p(c.$slots, "empty-state")
-                  ])) : F("", !0),
-                  e.hideTags ? F("", !0) : (o(!0), m(Y, { key: 1 }, ne(j.value, (a) => (o(), m("span", {
+                  ])) : j("", !0),
+                  e.hideTags ? j("", !0) : (o(!0), m(Y, { key: 1 }, ne(F.value, (a) => (o(), m("span", {
                     key: l(L)(a)
                   }, [
                     p(c.$slots, "selected-items", D({ ref_for: !0 }, { item: a, stringify: l(K), remove: oe }), () => [
                       s("span", ht, [
-                        s("span", null, R(l(K)(a)), 1),
+                        s("span", null, z(l(K)(a)), 1),
                         s("button", {
                           type: "button",
                           "aria-label": `${e.removeLabel} ${l(K)(a)}`,
                           onClick: (v) => oe(a)
                         }, [
-                          k(l(ae), {
+                          $(l(ae), {
                             class: "h-4 w-4",
                             "aria-hidden": "true"
                           })
@@ -567,7 +570,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                       ])
                     ])
                   ]))), 128)),
-                  k(l(ve), D({
+                  $(l(ve), D({
                     ref_key: "input",
                     ref: h,
                     autocomplete: "off",
@@ -576,27 +579,27 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                     class: "reset border-none p-0 focus:ring-0 grow",
                     onFocus: A,
                     onBlur: V[0] || (V[0] = (a) => U(a.target)),
-                    onChange: V[1] || (V[1] = (a) => I.value = a.target.value)
+                    onChange: V[1] || (V[1] = (a) => k.value = a.target.value)
                   }), null, 16, ["aria-label"])
                 ]),
                 s("div", wt, [
-                  e.clearable && M.value.length !== 0 ? (o(), m("button", {
+                  e.clearable && I.value.length !== 0 ? (o(), m("button", {
                     key: 0,
                     type: "button",
                     "aria-label": e.clearLabel,
                     onClick: Q
                   }, [
-                    k(l(ae), {
+                    $(l(ae), {
                       class: "h-5 w-5 text-gray-300",
                       "aria-hidden": "true"
                     })
-                  ], 8, $t)) : F("", !0),
+                  ], 8, $t)) : j("", !0),
                   s("button", {
                     type: "button",
                     "aria-label": e.openLabel,
                     onClick: T
                   }, [
-                    k(l(Ie), {
+                    $(l(Ie), {
                       class: "h-5 w-5 text-gray-400",
                       "aria-hidden": "true"
                     })
@@ -624,13 +627,13 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                         }, [
                           s("span", {
                             class: B(["block", { truncate: !v, "font-semibold": C, "font-normal": !C }])
-                          }, R(l(K)(a)), 3),
+                          }, z(l(K)(a)), 3),
                           C ? (o(), m("span", {
                             key: 0,
                             class: B(["absolute inset-y-0 right-0 flex items-center pr-4", { "text-white": v, "text-primary-600": !v }])
                           }, [
-                            k(l(Ve), { class: "h-5 w-5" })
-                          ], 2)) : F("", !0)
+                            $(l(Ve), { class: "h-5 w-5" })
+                          ], 2)) : j("", !0)
                         ], 2)
                       ])
                     ]),
@@ -638,7 +641,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                   }, 1032, ["value", "disabled"]))), 128))
                 ]),
                 _: 3
-              }, 8, ["static"])) : F("", !0)
+              }, 8, ["static"])) : j("", !0)
             ], 512), [
               [_e, d.value]
             ])
@@ -731,7 +734,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
   },
   emits: ["update:modelValue", "update:query", "clear"],
   setup(e, { emit: n }) {
-    const r = n, t = e, f = Ce(), u = () => f.label || !t.label ? t.label || t.inputLabel : void 0, d = H(!1), T = () => x(d, !i(d)), { items: b, excludeSelected: $, modelValue: S, query: E } = J(t), K = t.stringify ?? ((a) => (a == null ? void 0 : a.name) ?? a ?? void 0), L = (a) => {
+    const r = n, t = e, f = Ce(), u = () => f.label || !t.label ? t.label || t.inputLabel : void 0, d = H(!1), T = () => x(d, !i(d)), { items: b, excludeSelected: w, modelValue: S, query: E } = J(t), K = t.stringify ?? ((a) => (a == null ? void 0 : a.name) ?? a ?? void 0), L = (a) => {
       try {
         const v = K(a);
         if (v == null)
@@ -740,49 +743,49 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
       } catch (v) {
         return console.debug("Unable to stringify item", a, v), "";
       }
-    }, w = t.uniqueKey ?? ((a) => (a == null ? void 0 : a.id) ?? a), I = pe([]);
-    function M(a) {
-      return I.find((v) => w(v) === a) || null;
+    }, q = t.uniqueKey ?? ((a) => (a == null ? void 0 : a.id) ?? a), k = pe([]);
+    function I(a) {
+      return k.find((v) => q(v) === a) || null;
     }
-    const j = H(i(E)), z = H(), X = t.filter ?? (async (a, v) => i(v).filter((C) => L(C).toLowerCase().includes(a.toLowerCase()))), g = O(() => i(b).filter((a) => w(a) !== w(i(S)))), h = H(i(b)), A = (a) => a != null ? L(a) : i(j), P = le("input"), Z = () => x(d, !0), U = () => x(d, !1), Q = () => i(P).$el.focus();
+    const F = H(i(E)), R = H(), X = t.filter ?? (async (a, v) => i(v).filter((C) => L(C).toLowerCase().includes(a.toLowerCase()))), g = O(() => i(b).filter((a) => q(a) !== q(i(S)))), h = H(i(b)), A = (a) => a != null ? L(a) : i(F), P = le("input"), Z = () => x(d, !0), U = () => x(d, !1), Q = () => i(P).$el.focus();
     function oe(a) {
-      a.value === "" && i(j) !== "" && (a.value = i(j));
+      a.value === "" && i(F) !== "" && (a.value = i(F));
     }
     async function re() {
-      x(z, null), x(j, ""), await te(), Q(), r("clear");
+      x(R, null), x(F, ""), await te(), Q(), r("clear");
     }
-    const c = (a) => i(z) != null && w(a) === w(i(z)), V = le("container");
-    return Se(V, () => U()), q(
+    const c = (a) => i(R) != null && q(a) === q(i(R)), V = le("container");
+    return Se(V, () => U()), M(
       b,
       (a) => {
         a.forEach((v) => {
-          I.findIndex((C) => w(C) === w(v)) === -1 && I.push(v);
+          k.findIndex((C) => q(C) === q(v)) === -1 && k.push(v);
         });
       },
       { immediate: !0 }
-    ), q(
-      I,
+    ), M(
+      k,
       async () => {
-        i(z) == null && t.modelValue != null && (x(z, M(w(t.modelValue))), await te(), U());
+        i(R) == null && t.modelValue != null && (x(R, I(q(t.modelValue))), await te(), U());
       },
       { immediate: !0 }
-    ), q(S, (a) => x(z, M(a)), { immediate: !0 }), q(z, (a) => {
-      w(a) !== w(t.modelValue) && r("update:modelValue", w(a));
-    }), q(z, (a) => {
-      a == null ? x(j, "") : x(j, L(a));
-    }), q(j, (a) => r("update:query", a)), q(j, async (a) => {
-      const v = await X(i(a), i($) ? i(g) : i(b));
+    ), M(S, (a) => x(R, I(a)), { immediate: !0 }), M(R, (a) => {
+      q(a) !== q(t.modelValue) && r("update:modelValue", q(a));
+    }), M(R, (a) => {
+      a == null ? x(F, "") : x(F, L(a));
+    }), M(F, (a) => r("update:query", a)), M(F, async (a) => {
+      const v = await X(i(a), i(w) ? i(g) : i(b));
       x(h, i(v) ?? []);
-    }), q(E, (a) => x(j, a != null ? `${a}` : "")), q(z, () => t.autoHide && U()), q(j, () => Z()), ee(b, h, { direction: "ltr" }), de(() => t.autofocus && Q()), (a, v) => (o(), m("div", {
+    }), M(E, (a) => x(F, a != null ? `${a}` : "")), M(R, () => t.autoHide && U()), M(F, () => Z()), ee(b, h, { direction: "ltr" }), ue(() => t.autofocus && Q()), (a, v) => (o(), m("div", {
       ref_key: "container",
       ref: V,
       onKeydown: Be(U, ["esc"]),
       onKeyup: v[4] || (v[4] = ({ code: C }) => ["ArrowUp", "ArrowDown"].includes(C) && Z())
     }, [
-      k(l(be), {
+      $(l(be), {
         as: "div",
-        modelValue: z.value,
-        "onUpdate:modelValue": v[3] || (v[3] = (C) => z.value = C)
+        modelValue: R.value,
+        "onUpdate:modelValue": v[3] || (v[3] = (C) => R.value = C)
       }, {
         default: y(() => [
           p(a.$slots, "label", {}, () => [
@@ -791,13 +794,13 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
               class: "block text-sm font-medium text-gray-700 mb-1 empty:hidden"
             }, {
               default: y(() => [
-                me(R(e.label), 1)
+                me(z(e.label), 1)
               ]),
               _: 1
-            })) : F("", !0)
+            })) : j("", !0)
           ]),
           s("div", _t, [
-            k(l(ve), D({
+            $(l(ve), D({
               ref_key: "input",
               ref: P,
               "display-value": A,
@@ -807,7 +810,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
               class: "w-full rounded-md border border-gray-300 bg-white py-2 pl-3 pr-10 shadow-sm focus:outline-none focus:ring-1 sm:text-sm",
               onFocus: Z,
               onBlur: v[0] || (v[0] = (C) => oe(C.target)),
-              onChange: v[1] || (v[1] = (C) => j.value = C.target.value)
+              onChange: v[1] || (v[1] = (C) => F.value = C.target.value)
             }), null, 16, ["aria-label"]),
             s("div", St, [
               e.clearable && l(S) != null ? (o(), m("button", {
@@ -816,33 +819,33 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                 "aria-label": e.clearLabel,
                 onClick: re
               }, [
-                k(l(ae), {
+                $(l(ae), {
                   name: "x",
                   class: "h-5 w-5 text-gray-300",
                   "aria-hidden": "true"
                 })
-              ], 8, Lt)) : F("", !0),
+              ], 8, Lt)) : j("", !0),
               s("button", {
                 type: "button",
                 "aria-label": e.openLabel,
                 onClick: T
               }, [
-                k(l(Ie), {
+                $(l(Ie), {
                   class: "h-5 w-5 text-gray-400",
                   "aria-hidden": "true"
                 })
               ], 8, qt)
             ]),
             ye(s("div", Mt, [
-              k(l(he), {
+              $(l(he), {
                 static: !e.autoHide,
                 class: "shadow-xs max-h-60 overflow-auto rounded-md py-1 text-base leading-6 focus:outline-none sm:text-sm sm:leading-5"
               }, {
                 default: y(() => [
                   (o(!0), m(Y, null, ne(h.value, (C) => (o(), _(l(xe), {
-                    key: l(w)(C),
+                    key: l(q)(C),
                     value: C,
-                    disabled: e.disabled.includes(l(w)(C)),
+                    disabled: e.disabled.includes(l(q)(C)),
                     onClick: v[2] || (v[2] = () => e.autoHide && U())
                   }, {
                     default: y(({ active: ie }) => [
@@ -855,7 +858,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                         }, [
                           s("span", {
                             class: B(["block", !ie && "truncate", c(C) && "font-semibold"])
-                          }, R(L(C)), 3),
+                          }, z(L(C)), 3),
                           c(C) ? (o(), m("span", {
                             key: 0,
                             class: B([
@@ -863,11 +866,11 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                               ie ? "text-white" : "text-indigo-600"
                             ])
                           }, [
-                            k(l(Ve), {
+                            $(l(Ve), {
                               class: "h-5 w-5",
                               "aria-hidden": "true"
                             })
-                          ], 2)) : F("", !0)
+                          ], 2)) : j("", !0)
                         ], 2)
                       ])
                     ]),
@@ -1000,12 +1003,12 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
   emits: ["update:modelValue", "change"],
   setup(e, { emit: n }) {
     const r = e, t = n, { modelValue: f } = J(r), u = H(l(f));
-    function d($) {
-      u.value = $, t("update:modelValue", $), t("change", $);
+    function d(w) {
+      u.value = w, t("update:modelValue", w), t("change", w);
     }
-    q(f, () => u.value = f.value);
+    M(f, () => u.value = f.value);
     const T = Te(), b = O(() => Object.keys(l(T)).includes("disabled") && l(T).disabled !== !1);
-    return ($, S) => (o(), _(l(Ee), {
+    return (w, S) => (o(), _(l(Ee), {
       modelValue: u.value,
       "onUpdate:modelValue": [
         S[0] || (S[0] = (E) => u.value = E),
@@ -1032,7 +1035,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
             ]),
             "aria-hidden": "true"
           }, [
-            b.value ? F("", !0) : (o(), m("svg", Vt, [...S[1] || (S[1] = [
+            b.value ? j("", !0) : (o(), m("svg", Vt, [...S[1] || (S[1] = [
               s("path", {
                 d: "M4 8l2-2m0 0l2-2M6 6L4 4m2 2l2 2",
                 stroke: "currentColor",
@@ -1049,7 +1052,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
             ]),
             "aria-hidden": "true"
           }, [
-            b.value ? F("", !0) : (o(), m("svg", It, [...S[2] || (S[2] = [
+            b.value ? j("", !0) : (o(), m("svg", It, [...S[2] || (S[2] = [
               s("path", { d: "M3.707 5.293a1 1 0 00-1.414 1.414l1.414-1.414zM5 8l-.707.707a1 1 0 001.414 0L5 8zm4.707-3.293a1 1 0 00-1.414-1.414l1.414 1.414zm-7.414 2l2 2 1.414-1.414-2-2-1.414 1.414zm3.414 2l4-4-1.414-1.414-4 4 1.414 1.414z" }, null, -1)
             ])]))
           ], 2)
@@ -1103,13 +1106,13 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
       show: u.value
     }, {
       default: y(() => [
-        k(l(Me), {
+        $(l(Me), {
           as: "div",
           class: "relative z-10",
           onClose: d
         }, {
           default: y(() => [
-            k(l(ue), {
+            $(l(de), {
               as: "template",
               enter: "ease-out duration-300",
               "enter-from": "opacity-0",
@@ -1125,10 +1128,10 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
             }),
             s("div", {
               class: "fixed z-10 inset-0 overflow-y-auto",
-              onSubmit: b[0] || (b[0] = ce((...$) => T.submit && T.submit(...$), ["prevent"]))
+              onSubmit: b[0] || (b[0] = ce((...w) => T.submit && T.submit(...w), ["prevent"]))
             }, [
               s("div", Ot, [
-                k(l(ue), {
+                $(l(de), {
                   as: "template",
                   enter: "ease-out duration-300",
                   "enter-from": "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95",
@@ -1138,7 +1141,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                   "leave-to": "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 }, {
                   default: y(() => [
-                    k(l(Ae), {
+                    $(l(Ae), {
                       class: B([
                         e.hideCloseIcon ? "pt-5" : "pt-8",
                         "relative bg-white rounded-lg",
@@ -1149,13 +1152,13 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
                       ])
                     }, {
                       default: y(() => [
-                        e.hideCloseIcon ? F("", !0) : (o(), m("button", {
+                        e.hideCloseIcon ? j("", !0) : (o(), m("button", {
                           key: 0,
                           type: "button",
                           class: "absolute top-0 right-0 p-3 focus:outline-none",
                           onClick: d
                         }, [
-                          k(l(ae), { class: "h-5 w-5 text-gray-800 hover:text-black" })
+                          $(l(ae), { class: "h-5 w-5 text-gray-800 hover:text-black" })
                         ])),
                         p(T.$slots, "default")
                       ]),
@@ -1224,7 +1227,7 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
     async function b() {
       await (t.onReset ?? ((S) => r("reset", { form: i(S), visible: u })))({ form: i(d), visible: u }), t.hideOnReset && x(u, !1);
     }
-    return ee(f, u, { direction: "ltr" }), ($, S) => (o(), _(Tt, { open: u.value }, {
+    return ee(f, u, { direction: "ltr" }), (w, S) => (o(), _(Tt, { open: u.value }, {
       default: y(() => [
         s("form", {
           ref_key: "FormHTMLElement",
@@ -1233,13 +1236,13 @@ const yt = { class: "relative" }, gt = { class: "inline-block w-full rounded-md 
           onReset: ce(b, ["prevent"])
         }, [
           s("div", null, [
-            p($.$slots, "default", { form: l(d) })
+            p(w.$slots, "default", { form: l(d) })
           ]),
-          p($.$slots, "footer", {}, () => [
+          p(w.$slots, "footer", {}, () => [
             s("footer", Ft, [
-              p($.$slots, "buttons", {}, () => [
-                s("button", jt, R(e.submitButtonText), 1),
-                s("button", Ht, R(e.resetButtonText), 1)
+              p(w.$slots, "buttons", {}, () => [
+                s("button", jt, z(e.submitButtonText), 1),
+                s("button", Ht, z(e.resetButtonText), 1)
               ])
             ])
           ])
@@ -1325,27 +1328,27 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
   },
   emits: ["close", "update:open", "update:query", "pick"],
   setup(e, { emit: n }) {
-    const r = n, t = e, { open: f, query: u } = J(t), d = H(i(u)), T = Re(d, t.delayBetweenRequests), b = H(!0), $ = H(!1);
+    const r = n, t = e, { open: f, query: u } = J(t), d = H(i(u)), T = Re(d, t.delayBetweenRequests), b = H(!0), w = H(!1);
     ee(f, b, { direction: "ltr" }), ee(u, d, { direction: "ltr" });
     const S = async (g, h, A) => g === "" && t.prompt ? [] : h.filter((P) => A(P).toLowerCase().includes(g.toLowerCase())), E = t.filter ?? S, K = async function(g, h, A) {
-      x($, !0);
+      x(w, !0);
       try {
         return await E(g, h, A);
       } finally {
-        x($, !1);
+        x(w, !1);
       }
-    }, L = ze(() => K(i(T), t.items, w), t.items), w = t.stringify ?? ((g) => g == null ? void 0 : g.name), I = t.groupGetter ?? (() => {
-    }), M = O(
+    }, L = ze(() => K(i(T), t.items, q), t.items), q = t.stringify ?? ((g) => g == null ? void 0 : g.name), k = t.groupGetter ?? (() => {
+    }), I = O(
       () => L.value.reduce((g, h) => {
-        let A = I(h);
+        let A = k(h);
         return { ...g, [A]: [...g[A] || [], h] };
       }, {})
     );
-    function j(g) {
+    function F(g) {
       x(d, g);
     }
-    q(T, (g) => r("update:query", g));
-    function z(g) {
+    M(T, (g) => r("update:query", g));
+    function R(g) {
       r("pick", g), X();
     }
     function X() {
@@ -1358,13 +1361,13 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
       appear: ""
     }, {
       default: y(() => [
-        k(l(Me), {
+        $(l(Me), {
           as: "div",
           class: "relative z-10",
           onClose: h[1] || (h[1] = (A) => X())
         }, {
           default: y(() => [
-            k(l(ue), {
+            $(l(de), {
               as: "template",
               enter: "ease-out duration-300",
               "enter-from": "opacity-0",
@@ -1379,7 +1382,7 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
               _: 1
             }),
             s("div", Zt, [
-              k(l(ue), {
+              $(l(de), {
                 as: "template",
                 enter: "ease-out duration-300",
                 "enter-from": "opacity-0 scale-95",
@@ -1389,30 +1392,30 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
                 "leave-to": "opacity-0 scale-95"
               }, {
                 default: y(() => [
-                  k(l(Ae), { class: "mx-auto max-w-xl transform overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black ring-opacity-5 transition-all" }, {
+                  $(l(Ae), { class: "mx-auto max-w-xl transform overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-black ring-opacity-5 transition-all" }, {
                     default: y(() => [
-                      k(l(be), { "onUpdate:modelValue": z }, {
+                      $(l(be), { "onUpdate:modelValue": R }, {
                         default: y(() => [
                           s("div", Kt, [
                             p(g.$slots, "search-icon", {}, () => [
-                              k(l(nt), { class: "pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400" })
+                              $(l(nt), { class: "pointer-events-none absolute top-3.5 left-4 h-5 w-5 text-gray-400" })
                             ]),
                             p(g.$slots, "input", N(G({ query: d.value })), () => [
-                              k(l(ve), {
+                              $(l(ve), {
                                 class: "h-12 w-full border-0 bg-transparent pl-11 pr-4 text-gray-800 placeholder-gray-400 focus:ring-0 sm:text-sm",
                                 style: { "box-shadow": "none" },
                                 placeholder: e.placeholder,
-                                onChange: h[0] || (h[0] = (A) => j(A.target.value))
+                                onChange: h[0] || (h[0] = (A) => F(A.target.value))
                               }, null, 8, ["placeholder"])
                             ])
                           ]),
-                          e.enableLoader && $.value ? p(g.$slots, "loader", N(G({ query: d.value, isLoading: $.value })), () => [
+                          e.enableLoader && w.value ? p(g.$slots, "loader", N(G({ query: d.value, isLoading: w.value })), () => [
                             s("div", Et, [
                               p(g.$slots, "loader-inner", {}, () => [
                                 h[4] || (h[4] = me("Loading, please wait...", -1))
                               ])
                             ])
-                          ], void 0, 0) : e.prompt && d.value === "" ? p(g.$slots, "prompt", N(G({ query: d.value, isLoading: $.value })), () => [
+                          ], void 0, 0) : e.prompt && d.value === "" ? p(g.$slots, "prompt", N(G({ query: d.value, isLoading: w.value })), () => [
                             s("div", Dt, [
                               p(g.$slots, "prompt-inner")
                             ])
@@ -1422,9 +1425,9 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
                             class: "max-h-80 scroll-pt-11 scroll-pb-2 space-y-2 overflow-y-auto pb-2 empty:hidden"
                           }, {
                             default: y(() => [
-                              (o(!0), m(Y, null, ne(Object.entries(M.value), ([A, P]) => (o(), m("li", { key: A }, [
+                              (o(!0), m(Y, null, ne(Object.entries(I.value), ([A, P]) => (o(), m("li", { key: A }, [
                                 p(g.$slots, "group", D({ ref_for: !0 }, { group: A, items: P, query: d.value }), () => [
-                                  A !== "undefined" ? (o(), m("h2", Ut, R(A), 1)) : F("", !0)
+                                  A !== "undefined" ? (o(), m("h2", Ut, z(A), 1)) : j("", !0)
                                 ]),
                                 s("ul", Nt, [
                                   (o(!0), m(Y, null, ne(P, (Z, U) => (o(), _(l(xe), {
@@ -1433,10 +1436,10 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
                                     as: "template"
                                   }, {
                                     default: y(({ active: Q }) => [
-                                      p(g.$slots, "default", D({ ref_for: !0 }, { group: A, item: Z, items: P, index: U, active: Q, stringify: l(w), query: d.value }), () => [
+                                      p(g.$slots, "default", D({ ref_for: !0 }, { group: A, item: Z, items: P, index: U, active: Q, stringify: l(q), query: d.value }), () => [
                                         s("li", {
                                           class: B(["cursor-pointer select-none px-4 py-2", Q && "bg-indigo-600 text-white"])
-                                        }, R(l(w)(Z)), 3)
+                                        }, z(l(q)(Z)), 3)
                                       ])
                                     ]),
                                     _: 2
@@ -1445,14 +1448,14 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
                               ]))), 128))
                             ]),
                             _: 3
-                          })) : d.value !== "" && l(L).length === 0 ? p(g.$slots, "empty-state", N(G({ query: d.value, isLoading: $.value })), () => [
+                          })) : d.value !== "" && l(L).length === 0 ? p(g.$slots, "empty-state", N(G({ query: d.value, isLoading: w.value })), () => [
                             s("div", Gt, [
                               p(g.$slots, "empty-state-inner", {}, () => [
                                 h[5] || (h[5] = s("p", { class: "mt-4 font-semibold text-gray-900" }, "No results found", -1)),
                                 h[6] || (h[6] = s("p", { class: "mt-2 text-gray-500" }, "We couldn’t find anything with that term. Please try again.", -1))
                               ])
                             ])
-                          ], void 0, 3) : F("", !0)
+                          ], void 0, 3) : j("", !0)
                         ]),
                         _: 3
                       })
@@ -1504,21 +1507,21 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
       class: "relative flex justify-end items-center"
     }, {
       default: y(() => [
-        k(l(Ne), {
+        $(l(Ne), {
           disabled: e.disabled,
           class: "w-8 h-8 inline-flex items-center justify-center text-gray-400 rounded-full hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
         }, {
           default: y(() => [
-            s("span", Qt, R(e.srOnly), 1),
+            s("span", Qt, z(e.srOnly), 1),
             p(t.$slots, "icon", N(G({ iconClasses: r.value })), () => [
-              k(l(Ye), {
+              $(l(Ye), {
                 class: B(r.value)
               }, null, 8, ["class"])
             ])
           ]),
           _: 3
         }, 8, ["disabled"]),
-        k(Fe, {
+        $(Fe, {
           "enter-active-class": "transition ease-out duration-100",
           "enter-from-class": "transform opacity-0 scale-95",
           "enter-to-class": "transform opacity-100 scale-100",
@@ -1527,7 +1530,7 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
           "leave-to-class": "transform opacity-0 scale-95"
         }, {
           default: y(() => [
-            e.disabled ? F("", !0) : (o(), _(l(Ge), {
+            e.disabled ? j("", !0) : (o(), _(l(Ge), {
               key: 0,
               class: B([
                 e.fromBottom ? "bottom-0" : "top-0",
@@ -1565,10 +1568,10 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
     }, b = () => {
       clearInterval(i(d)), x(f, !1);
     };
-    return $e(r, T, { immediate: !0 }), $e(t, b, { immediate: !0 }), ($, S) => (o(), m("span", {
+    return $e(r, T, { immediate: !0 }), $e(t, b, { immediate: !0 }), (w, S) => (o(), m("span", {
       class: B([f.value ? "invisible" : "visible"])
     }, [
-      p($.$slots, "default")
+      p(w.$slots, "default")
     ], 2));
   }
 }, Wt = (e) => {
@@ -1598,7 +1601,7 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
       class: "inline-flex items-center justify-center rounded-full p-4",
       style: je({ backgroundColor: t.value })
     }, [
-      s("span", Jt, R(e.text), 1)
+      s("span", Jt, z(e.text), 1)
     ], 4));
   }
 }, Xt = { class: "absolute inset-0 overflow-auto" }, _n = {
@@ -1649,7 +1652,7 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
   __name: "WhenMounted",
   setup(e) {
     const n = Pe();
-    return (r, t) => l(n) ? p(r.$slots, "default", {}, void 0, void 0, 0) : F("", !0);
+    return (r, t) => l(n) ? p(r.$slots, "default", {}, void 0, void 0, 0) : j("", !0);
   }
 }, se = {
   xs: 0,
@@ -1681,9 +1684,9 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
   __name: "DebugBreakpoint",
   setup(e) {
     const n = Ze(!1, 200), r = Yt();
-    return q(r, () => x(n, !0)), (t, f) => l(n) ? (o(), m("div", en, [
-      s("div", tn, R(l(r)), 1)
-    ])) : F("", !0);
+    return M(r, () => x(n, !0)), (t, f) => l(n) ? (o(), m("div", en, [
+      s("div", tn, z(l(r)), 1)
+    ])) : j("", !0);
   }
 }, nn = {
   key: 0,
@@ -1698,12 +1701,12 @@ const xn = /* @__PURE__ */ Oe(Rt, [["render", Pt]]), wn = {
     return (f, u) => l(r) && l(t) ? (o(), m("div", nn, [
       l(t) ? (o(), m(Y, { key: 0 }, [
         u[0] || (u[0] = s("div", null, "Used", -1)),
-        s("div", ln, R(n(l(t).usedJSHeapSize)), 1),
+        s("div", ln, z(n(l(t).usedJSHeapSize)), 1),
         u[1] || (u[1] = s("div", null, "Allocated", -1)),
-        s("div", an, R(n(l(t).totalJSHeapSize)), 1),
+        s("div", an, z(n(l(t).totalJSHeapSize)), 1),
         u[2] || (u[2] = s("div", null, "Limit", -1)),
-        s("div", sn, R(n(l(t).jsHeapSizeLimit)), 1)
-      ], 64)) : F("", !0)
+        s("div", sn, z(n(l(t).jsHeapSizeLimit)), 1)
+      ], 64)) : j("", !0)
     ])) : (o(), m("div", on, "Performance memory API not supported"));
   }
 };

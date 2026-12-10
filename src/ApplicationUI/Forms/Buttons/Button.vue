@@ -1,5 +1,5 @@
 <template>
-  <Component :is="as" :disabled="disabled || loading" :type="type" :class="classes">
+  <Component ref="root" :is="as" :disabled="disabled || loading" :type="type" :class="classes">
     <SpinnerIcon v-if="loading" :class="iconClasses" />
     <span v-else :class="iconClasses">
       <slot name="icon" />
@@ -11,7 +11,7 @@
 
 <script setup>
 import SpinnerIcon from '@/ApplicationUI/Icons/SpinnerIcon.vue';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { get } from '@vueuse/core';
 
 const props = defineProps({
@@ -156,4 +156,28 @@ const classes = computed(() => [
 
 const loadingText = computed(() => props.loadingText ?? 'Please wait...');
 const type = computed(() => ('button' === props.as ? (props.type ?? 'button') : undefined));
+
+const root = ref(null);
+
+const hasAccessibleName = (element) => {
+  if (element.textContent.trim() !== '') {
+    return true;
+  }
+  return ['aria-label', 'aria-labelledby', 'title'].some(
+    (attribute) => (element.getAttribute(attribute) ?? '').trim() !== ''
+  );
+};
+
+// Development only: an icon-only button without a name is invisible to screen readers.
+onMounted(() => {
+  if (!import.meta.env.DEV) {
+    return;
+  }
+  const element = root.value?.$el ?? root.value;
+  if (element && !hasAccessibleName(element)) {
+    console.warn(
+      '[ui-components] Button has no accessible name: add text to its default slot, or an aria-label, aria-labelledby or title attribute.'
+    );
+  }
+});
 </script>
