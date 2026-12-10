@@ -1,7 +1,7 @@
 <template>
   <Component ref="root" :is="as" :disabled="disabled || loading" :type="type" :class="classes">
     <SpinnerIcon v-if="loading" :class="iconClasses" />
-    <span v-else :class="iconClasses">
+    <span v-else ref="iconElement" :class="iconClasses">
       <slot name="icon" />
     </span>
     <span v-if="loading">{{ loadingText }}</span>
@@ -158,9 +158,21 @@ const loadingText = computed(() => props.loadingText ?? 'Please wait...');
 const type = computed(() => ('button' === props.as ? (props.type ?? 'button') : undefined));
 
 const root = ref(null);
+const iconElement = ref(null);
+
+// Text inside the element, leaving out the icon container: a glyph in the icon slot is not a name.
+const hasText = (node, excluded) => {
+  if (node === excluded) {
+    return false;
+  }
+  if (node.nodeType === Node.TEXT_NODE) {
+    return node.textContent.trim() !== '';
+  }
+  return Array.from(node.childNodes).some((child) => hasText(child, excluded));
+};
 
 const hasAccessibleName = (element) => {
-  if (element.textContent.trim() !== '') {
+  if (hasText(element, iconElement.value)) {
     return true;
   }
   return ['aria-label', 'aria-labelledby', 'title'].some(
@@ -174,7 +186,11 @@ onMounted(() => {
     return;
   }
   const element = root.value?.$el ?? root.value;
-  if (element && !hasAccessibleName(element)) {
+  // A fragment or an empty root has no element of its own to check.
+  if (!(element instanceof Element)) {
+    return;
+  }
+  if (!hasAccessibleName(element)) {
     console.warn(
       '[ui-components] Button has no accessible name: add text to its default slot, or an aria-label, aria-labelledby or title attribute.'
     );
