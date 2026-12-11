@@ -124,4 +124,112 @@ describe('ComboBox single selection list', () => {
     expect(options()).toHaveLength(1);
     wrapper.unmount();
   });
+
+  // A field holding the choice picked, its list closed by the pick, the focus left in the field
+  async function mountPicked(props = {}) {
+    const wrapper = mount(ComboBox, {
+      props: {
+        items: devices,
+        modelValue: null,
+        'onUpdate:modelValue': (value) => wrapper.setProps({ modelValue: value }),
+        ...props,
+      },
+      attachTo: document.body,
+    });
+    const input = wrapper.find('input');
+    const options = () => wrapper.findAll('[role="option"]');
+    const pick = async (name) => {
+      const option = options().find((option) => option.text() === name);
+      await option.trigger('mousedown', { button: 0 });
+      await option.trigger('click', { button: 0 });
+      await flushPromises();
+    };
+    wrapper.find('button[aria-label="Open the list"]').element.focus();
+    input.element.focus();
+    await flushPromises();
+    await pick('Peugeot');
+    return {
+      wrapper,
+      input,
+      options,
+      pick,
+      listShown: () => wrapper.find('[role="listbox"]').isVisible(),
+      reopen: async () => {
+        await input.trigger('click');
+        await flushPromises();
+      },
+    };
+  }
+
+  it('closes its list when the choice already selected is picked again', async () => {
+    const { wrapper, listShown, pick, reopen } = await mountPicked();
+    await reopen();
+
+    await pick('Peugeot');
+
+    expect(wrapper.props('modelValue')).toBe(2);
+    expect(listShown()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it('shows the whole list reopened after a choice picked by typing its whole label', async () => {
+    const { wrapper, input, options, pick, reopen } = await mountPicked();
+    await input.setValue('Renault');
+    await flushPromises();
+    expect(options().map((option) => option.text())).toEqual(['Renault']);
+
+    await pick('Renault');
+    await reopen();
+
+    expect(options()).toHaveLength(3);
+    wrapper.unmount();
+  });
+
+  it('filters its list on a typed text equal to the label of the choice selected', async () => {
+    const { wrapper, input, options, reopen } = await mountPicked();
+    await reopen();
+
+    await input.setValue('Peugeot');
+    await flushPromises();
+
+    expect(options().map((option) => option.text())).toEqual(['Peugeot']);
+    wrapper.unmount();
+  });
+
+  it('shows the whole list reopened after a typed text left with Escape', async () => {
+    const { wrapper, input, options, listShown, reopen } = await mountPicked();
+    await input.setValue('ren');
+    await flushPromises();
+    expect(options()).toHaveLength(1);
+
+    await input.trigger('keydown', { key: 'Escape' });
+    await flushPromises();
+    expect(listShown()).toBe(false);
+    await reopen();
+
+    expect(options()).toHaveLength(3);
+    wrapper.unmount();
+  });
+
+  it('opens its list closed by a pick on a typed text, without a click', async () => {
+    const { wrapper, input, options, listShown } = await mountPicked();
+
+    await input.setValue('ren');
+    await flushPromises();
+
+    expect(listShown()).toBe(true);
+    expect(options()).toHaveLength(1);
+    wrapper.unmount();
+  });
+
+  it('opens its list closed by a pick when the choice is cleared', async () => {
+    const { wrapper, listShown } = await mountPicked({ clearable: true });
+
+    await wrapper.find('button[aria-label="Clear the selection"]').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.props('modelValue')).toBe(null);
+    expect(listShown()).toBe(true);
+    wrapper.unmount();
+  });
 });

@@ -4,7 +4,7 @@
     @keydown.esc="hideOptions"
     @keyup="({ code }) => ['ArrowUp', 'ArrowDown'].includes(code) && showOptions()"
   >
-    <Combobox as="div" v-model="selectedItem">
+    <Combobox as="div" :model-value="selectedItem" @update:model-value="pick">
       <slot name="label">
         <ComboboxLabel v-if="label" class="block text-sm font-medium text-gray-700 mb-1 empty:hidden">{{
           label
@@ -178,6 +178,8 @@ function getItemByUniqueKey(id) {
 }
 
 const query = ref(get(inputQuery));
+// The text the user typed, the only one the list is filtered on
+const typed = ref('');
 const selectedItem = ref();
 const filter =
   props.filter ??
@@ -187,7 +189,11 @@ const availableItems = ref(get(items));
 const displayValueFn = (item) => (null != item ? stringify(item) : get(query));
 const input = templateRef('input');
 const showOptions = () => set(open, true);
-const hideOptions = () => set(open, false);
+// A list closed without a pick drops the text typed in it
+const hideOptions = () => {
+  set(open, false);
+  set(typed, '');
+};
 const focus = () => get(input).$el.focus();
 
 function onBlur(target) {
@@ -199,12 +205,20 @@ function onBlur(target) {
 // Only a text typed opens the list: the label of a picked choice, written in the query, does not
 function search(value) {
   set(query, value);
+  set(typed, value);
   showOptions();
+}
+
+// Every pick closes the list, the choice already selected included
+function pick(item) {
+  set(selectedItem, item);
+  hideOptions();
 }
 
 async function clear() {
   set(selectedItem, null);
   set(query, '');
+  set(typed, '');
   await nextTick();
   focus();
   showOptions();
@@ -253,13 +267,12 @@ watch(selectedItem, (item) => {
 });
 watch(query, (query) => emit('update:query', query));
 // The label of the picked choice filters nothing: reopened after a pick, the list shows every choice
-watch(query, async (query) => {
-  const typed = null != get(selectedItem) && query === stringify(get(selectedItem)) ? '' : query;
+watch([typed, selectedItem], async ([typed]) => {
   const results = await filter(typed, get(excludeSelected) ? get(filteredItems) : get(items));
   set(availableItems, get(results) ?? []);
 });
 watch(inputQuery, (value) => set(query, null != value ? `${value}` : ''));
-watch(selectedItem, (item) => (props.autoHide || null != item) && hideOptions());
+watch(selectedItem, () => props.autoHide && hideOptions());
 syncRef(items, availableItems, { direction: 'ltr' });
 onMounted(() => props.autofocus && focus());
 </script>
