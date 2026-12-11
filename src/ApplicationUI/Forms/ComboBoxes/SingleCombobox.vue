@@ -20,8 +20,9 @@
           v-bind="inputAttrs"
           class="w-full rounded-md border border-gray-300 bg-white py-2 pl-3 pr-10 shadow-sm focus:outline-none focus:ring-1 sm:text-sm"
           @focus="showOptions"
+          @click="showOptions"
           @blur="onBlur($event.target)"
-          @change="query = $event.target.value"
+          @change="search($event.target.value)"
         />
 
         <div class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none">
@@ -195,11 +196,18 @@ function onBlur(target) {
   }
 }
 
+// Only a text typed opens the list: the label of a picked choice, written in the query, does not
+function search(value) {
+  set(query, value);
+  showOptions();
+}
+
 async function clear() {
   set(selectedItem, null);
   set(query, '');
   await nextTick();
   focus();
+  showOptions();
   emit('clear');
 }
 
@@ -244,13 +252,14 @@ watch(selectedItem, (item) => {
   }
 });
 watch(query, (query) => emit('update:query', query));
+// The label of the picked choice filters nothing: reopened after a pick, the list shows every choice
 watch(query, async (query) => {
-  const results = await filter(get(query), get(excludeSelected) ? get(filteredItems) : get(items));
+  const typed = null != get(selectedItem) && query === stringify(get(selectedItem)) ? '' : query;
+  const results = await filter(typed, get(excludeSelected) ? get(filteredItems) : get(items));
   set(availableItems, get(results) ?? []);
 });
 watch(inputQuery, (value) => set(query, null != value ? `${value}` : ''));
-watch(selectedItem, () => props.autoHide && hideOptions());
-watch(query, () => showOptions());
+watch(selectedItem, (item) => (props.autoHide || null != item) && hideOptions());
 syncRef(items, availableItems, { direction: 'ltr' });
 onMounted(() => props.autofocus && focus());
 </script>

@@ -78,3 +78,50 @@ describe('ComboBox accessible names', () => {
     expect(namesOf(wrapper)).toEqual(['Open the list']);
   });
 });
+
+describe('ComboBox single selection list', () => {
+  const devices = [
+    { id: 1, name: 'Citroën' },
+    { id: 2, name: 'Peugeot' },
+    { id: 3, name: 'Renault' },
+  ];
+
+  it('closes its list on a pick, shows the whole list reopened, and filters it on a typed text only', async () => {
+    const wrapper = mount(ComboBox, {
+      props: {
+        items: devices,
+        modelValue: null,
+        'onUpdate:modelValue': (value) => wrapper.setProps({ modelValue: value }),
+      },
+      attachTo: document.body,
+    });
+    const input = wrapper.find('input');
+    const listShown = () => wrapper.find('[role="listbox"]').isVisible();
+    const options = () => wrapper.findAll('[role="option"]');
+
+    // The focus comes from another element of the page, as with a tab
+    wrapper.find('button').element.focus();
+    input.element.focus();
+    await flushPromises();
+    expect(listShown()).toBe(true);
+
+    // The headless option is picked on the press of the mouse, before the click
+    const peugeot = options()[1];
+    await peugeot.trigger('mousedown', { button: 0 });
+    await peugeot.trigger('click', { button: 0 });
+    await flushPromises();
+    expect(wrapper.props('modelValue')).toBe(2);
+    expect(listShown()).toBe(false);
+
+    // The pick leaves the focus in the field: a click in it opens the list again
+    await input.trigger('click');
+    await flushPromises();
+    expect(listShown()).toBe(true);
+    expect(options()).toHaveLength(3);
+
+    await input.setValue('ren');
+    await flushPromises();
+    expect(options()).toHaveLength(1);
+    wrapper.unmount();
+  });
+});
