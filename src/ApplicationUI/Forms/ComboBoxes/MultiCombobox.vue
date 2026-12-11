@@ -26,7 +26,7 @@
                   <slot name="selected-items" v-bind="{ item, stringify, remove }">
                     <span class="flex items-center gap-1 rounded bg-primary-600 text-white px-2 py-0.5">
                       <span>{{ stringify(item) }}</span>
-                      <button role="button" :aria-label="`${removeLabel} ${stringify(item)}`" @click="remove(item)">
+                      <button type="button" :aria-label="`${removeLabel} ${stringify(item)}`" @click="remove(item)">
                         <XMarkIcon class="h-4 w-4" aria-hidden="true" />
                       </button>
                     </span>

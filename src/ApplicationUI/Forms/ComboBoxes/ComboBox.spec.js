@@ -63,6 +63,12 @@ describe('ComboBox accessible names', () => {
     expect(input.attributes('aria-labelledby')).toBeUndefined();
   });
 
+  it('does not submit the form of the page when a selected choice is removed', () => {
+    const wrapper = mount(ComboBox, { props: { items, modelValue: [1] } });
+
+    expect(wrapper.find('button[aria-label="Remove foo"]').attributes('type')).toBe('button');
+  });
+
   it.each([
     ['single', undefined],
     ['multiple', []],
