@@ -33,6 +33,7 @@
     "@vue/test-utils": "^2.4.6",
     "autoprefixer": "^10.4.7",
     "happy-dom": "^12",
+    "jsdom": "^22",
     "md5": "^2.3.0",
     "path": "^0.12.7",
     "postcss": "^8.4.14",
