@@ -4,7 +4,7 @@
     @keydown.esc="hideOptions"
     @keyup="({ code }) => ['ArrowUp', 'ArrowDown'].includes(code) && showOptions()"
   >
-    <Combobox as="div" v-model="selectedItem">
+    <Combobox as="div" :model-value="selectedItem" @update:model-value="pick">
       <slot name="label">
         <ComboboxLabel v-if="label" class="block text-sm font-medium text-gray-700 mb-1 empty:hidden">{{
           label
@@ -20,8 +20,9 @@
           v-bind="inputAttrs"
           class="w-full rounded-md border border-gray-300 bg-white py-2 pl-3 pr-10 shadow-sm focus:outline-none focus:ring-1 sm:text-sm"
           @focus="showOptions"
+          @click="showOptions"
           @blur="onBlur($event.target)"
-          @change="query = $event.target.value"
+          @change="search($event.target.value)"
         />
 
         <div class="absolute inset-y-0 right-0 flex items-center rounded-r-md px-2 focus:outline-none">
@@ -177,6 +178,8 @@ function getItemByUniqueKey(id) {
 }
 
 const query = ref(get(inputQuery));
+// The text the user typed, the only one the list is filtered on
+const typed = ref('');
 const selectedItem = ref();
 const filter =
   props.filter ??
@@ -186,7 +189,11 @@ const availableItems = ref(get(items));
 const displayValueFn = (item) => (null != item ? stringify(item) : get(query));
 const input = templateRef('input');
 const showOptions = () => set(open, true);
-const hideOptions = () => set(open, false);
+// A list closed without a pick drops the text typed in it
+const hideOptions = () => {
+  set(open, false);
+  set(typed, '');
+};
 const focus = () => get(input).$el.focus();
 
 function onBlur(target) {
@@ -195,11 +202,26 @@ function onBlur(target) {
   }
 }
 
+// Only a text typed opens the list: the label of a picked choice, written in the query, does not
+function search(value) {
+  set(query, value);
+  set(typed, value);
+  showOptions();
+}
+
+// Every pick closes the list, the choice already selected included
+function pick(item) {
+  set(selectedItem, item);
+  hideOptions();
+}
+
 async function clear() {
   set(selectedItem, null);
   set(query, '');
+  set(typed, '');
   await nextTick();
   focus();
+  showOptions();
   emit('clear');
 }
 
@@ -244,13 +266,13 @@ watch(selectedItem, (item) => {
   }
 });
 watch(query, (query) => emit('update:query', query));
-watch(query, async (query) => {
-  const results = await filter(get(query), get(excludeSelected) ? get(filteredItems) : get(items));
+// The label of the picked choice filters nothing: reopened after a pick, the list shows every choice
+watch([typed, selectedItem], async ([typed]) => {
+  const results = await filter(typed, get(excludeSelected) ? get(filteredItems) : get(items));
   set(availableItems, get(results) ?? []);
 });
 watch(inputQuery, (value) => set(query, null != value ? `${value}` : ''));
 watch(selectedItem, () => props.autoHide && hideOptions());
-watch(query, () => showOptions());
 syncRef(items, availableItems, { direction: 'ltr' });
 onMounted(() => props.autofocus && focus());
 </script>
