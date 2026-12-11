@@ -180,9 +180,12 @@ const hasAccessibleName = (element) => {
   );
 };
 
-// Development only: an icon-only button without a name is invisible to screen readers.
+/*
+ * Development only: an icon-only button without a name is invisible to screen readers. The library
+ * build leaves process.env.NODE_ENV in dist/, for the consumer's bundler to strip in production.
+ */
 onMounted(() => {
-  if (!import.meta.env.DEV) {
+  if (process.env.NODE_ENV === 'production') {
     return;
   }
   const element = root.value?.$el ?? root.value;

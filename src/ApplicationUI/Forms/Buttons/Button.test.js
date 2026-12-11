@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -86,7 +88,7 @@ describe('Button accessible name warning', () => {
   });
 
   it('does not warn outside development', () => {
-    vi.stubEnv('DEV', '');
+    vi.stubEnv('NODE_ENV', 'production');
 
     mount(Button, {
       slots: { icon: '<svg></svg>' },
@@ -108,6 +110,13 @@ describe('Button accessible name warning', () => {
     });
 
     expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the warning in the published build, left for the consumer bundler to strip', () => {
+    const bundle = readFileSync(resolve(__dirname, '../../../../dist/ui-components.es.js'), 'utf8');
+
+    expect(bundle).toContain(WARNING);
+    expect(bundle).toContain('process.env.NODE_ENV');
   });
 
   it.each([
