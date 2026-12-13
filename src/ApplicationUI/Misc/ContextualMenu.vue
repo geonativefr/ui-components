@@ -2,7 +2,7 @@
   <Menu as="div" class="relative flex justify-end items-center">
     <MenuButton
       :disabled="disabled"
-      class="w-8 h-8 inline-flex items-center justify-center text-gray-400 rounded-full hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+      class="w-8 h-8 inline-flex items-center justify-center text-gray-400 rounded-full hover:text-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500"
     >
       <span class="sr-only">{{ srOnly }}</span>
       <slot name="icon" v-bind="{ iconClasses }">

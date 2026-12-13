@@ -1529,7 +1529,7 @@ const kn = /* @__PURE__ */ je(Pt, [["render", Kt]]), Cn = {
       default: g(() => [
         $(l(We), {
           disabled: e.disabled,
-          class: "w-8 h-8 inline-flex items-center justify-center text-gray-400 rounded-full hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+          class: "w-8 h-8 inline-flex items-center justify-center text-gray-400 rounded-full hover:text-gray-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500"
         }, {
           default: g(() => [
             a("span", Xt, E(e.srOnly), 1),
